@@ -1,0 +1,184 @@
+:root {
+  font-family: Arial, sans-serif;
+  color: #24352b;
+  background: #f1f5f2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.topo {
+  background: #176f49;
+  color: white;
+  text-align: center;
+  padding: 25px 15px;
+}
+
+.topo h1 {
+  margin: 0 0 8px;
+}
+
+.topo p {
+  margin: 0;
+}
+
+.container {
+  width: 90%;
+  max-width: 950px;
+  margin: 30px auto;
+}
+
+.resumo {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.cartao, .painel {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px #0000000d;
+}
+
+.cartao h2 {
+  font-size: 15px;
+  color: #68776e;
+}
+
+.cartao p {
+  font-size: 24px;
+  font-weight: bold;
+  margin-bottom: 0;
+}
+
+.saldo {
+  background: #176f49;
+  color: white;
+}
+
+.saldo h2 {
+  color: #e0eee5;
+}
+
+.painel {
+  margin-bottom: 20px;
+}
+
+.painel h2 {
+  margin-top: 0;
+}
+
+form {
+  display: grid;
+  gap: 9px;
+}
+
+label {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+input, select {
+  width: 100%;
+  padding: 11px;
+  border: 1px solid #ccd8cf;
+  border-radius: 7px;
+  font-size: 14px;
+  background: white;
+}
+
+button {
+  background: #176f49;
+  color: white;
+  border: 0;
+  border-radius: 7px;
+  padding: 12px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #105637;
+}
+
+#mensagem {
+  color: #b33d35;
+  margin: 0;
+  font-size: 13px;
+}
+
+.titulo-lista {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.titulo-lista select {
+  max-width: 150px;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid #e5ece7;
+  padding: 13px 0;
+}
+
+.item p {
+  margin: 4px 0 0;
+  color: #718078;
+  font-size: 13px;
+}
+
+.valor-receita {
+  color: #16804f;
+  font-weight: bold;
+}
+
+.valor-despesa {
+  color: #c94e48;
+  font-weight: bold;
+}
+
+.botao-excluir {
+  background: #f5e9e8;
+  color: #b33d35;
+  padding: 7px 10px;
+}
+
+.botao-excluir:hover {
+  background: #f0d8d6;
+}
+
+footer {
+  text-align: center;
+  color: #718078;
+  font-size: 12px;
+  padding: 15px;
+}
+
+@media (max-width: 650px) {
+  .resumo {
+    grid-template-columns: 1fr;
+  }
+
+  .titulo-lista {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .titulo-lista select {
+    max-width: none;
+  }
+}
