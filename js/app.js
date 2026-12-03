@@ -5,7 +5,11 @@ var lista = document.getElementById("lista");
 var filtro = document.getElementById("filtro");
 var mensagem = document.getElementById("mensagem");
 
-document.getElementById("data").value = new Date().toISOString().slice(0, 10);
+function preencherDataAtual() {
+  document.getElementById("data").value = new Date().toISOString().slice(0, 10);
+}
+
+preencherDataAtual();
 
 function atualizarResumo() {
   var totais = calcularTotais(movimentacoes);
@@ -13,6 +17,12 @@ function atualizarResumo() {
   document.getElementById("saldo").textContent = formatarDinheiro(totais.saldo);
   document.getElementById("receitas").textContent = formatarDinheiro(totais.receitas);
   document.getElementById("despesas").textContent = formatarDinheiro(totais.despesas);
+}
+
+function removerMovimentacao(id) {
+  movimentacoes = excluirMovimentacao(id, movimentacoes);
+  salvarMovimentacoes(movimentacoes);
+  atualizarTela();
 }
 
 function mostrarMovimentacoes() {
@@ -57,12 +67,10 @@ function mostrarMovimentacoes() {
       botao.type = "button";
 
       botao.addEventListener("click", function(id) {
-        return function() {
-          movimentacoes = excluirMovimentacao(id, movimentacoes);
-          salvarMovimentacoes(movimentacoes);
-          atualizarTela();
-        };
-      }(item.id));
+  return function() {
+    removerMovimentacao(id);
+  };
+}(item.id));
 
       ladoDireito.appendChild(valor);
       ladoDireito.appendChild(document.createTextNode(" "));
@@ -106,8 +114,8 @@ formulario.addEventListener("submit", function(evento) {
   salvarMovimentacoes(movimentacoes);
 
   formulario.reset();
-  document.getElementById("data").value = new Date().toISOString().slice(0, 10);
-  atualizarTela();
+preencherDataAtual();
+atualizarTela();
 });
 
 filtro.addEventListener("change", mostrarMovimentacoes);
