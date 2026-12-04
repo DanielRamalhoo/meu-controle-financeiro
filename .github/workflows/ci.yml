@@ -1,0 +1,27 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  validacao:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar codigo
+        uses: actions/checkout@v6
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Verificar codigo
+        run: npx --yes eslint@9 --no-config-lookup --rule 'no-unreachable:error' --rule 'no-dupe-keys:error' js/*.js
+
+      - name: Executar testes
+        if: hashFiles('tests/calculos.test.js') != ''
+        run: node --test tests/calculos.test.js
