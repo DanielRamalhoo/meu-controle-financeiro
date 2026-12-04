@@ -2,6 +2,14 @@
 
 Projeto acadêmico do curso de Análise e Desenvolvimento de Sistemas (ADS). A aplicação permite organizar receitas e despesas pessoais e acompanhar o saldo de forma simples.
 
+## Aplicação publicada
+
+[Acesse o Meu Controle Financeiro](https://danielramalhoo.github.io/meu-controle-financeiro/)
+
+## Demonstração da aplicação
+
+![Demonstração do sistema](https://github.com/user-attachments/assets/df2ec870-ad15-4cbc-b994-7080f8f2def4)
+
 ## Funcionalidades
 
 - Cadastro de receitas e despesas com descrição, valor, categoria e data.
@@ -15,6 +23,9 @@ Projeto acadêmico do curso de Análise e Desenvolvimento de Sistemas (ADS). A a
 - CSS: aparência e layout.
 - JavaScript: funcionamento da aplicação.
 - Git e GitHub: versionamento e colaboração.
+- Node.js: testes automatizados.
+- GitHub Actions: integração contínua.
+- GitHub Pages: publicação da aplicação.
 
 ## Como executar
 
@@ -26,36 +37,68 @@ Não é necessário instalar dependências para utilizar a aplicação.
 
 ## Organização e responsabilidades (SRP)
 
-Cada arquivo JavaScript possui uma responsabilidade principal. Essa separação facilita a leitura, a manutenção e os testes do código.
+Cada arquivo JavaScript possui uma responsabilidade principal, facilitando a leitura, a manutenção e os testes do código.
+
+- `index.html`: interface.
+- `style.css`: aparência.
+- `js/app.js`: interação com a tela.
+- `js/calculos.js`: cálculos e formatação monetária.
+- `js/movimentacoes.js`: criação e exclusão de registros.
+- `js/storage.js`: salvamento e carregamento dos dados.
+- `tests/calculos.test.js`: testes automatizados.
+- `.github/workflows/ci.yml`: automação das verificações.
+
+### Diagrama de responsabilidades
 
 ```text
 index.html (interface)
   |-- style.css (estilo)
   |-- js/app.js (interação com a tela)
-        |-- calculos.js (cálculos e formatação monetária)
-        |-- movimentacoes.js (criação e exclusão de registros)
-        |-- storage.js (salvamento e carregamento dos dados)
+        |-- calculos.js (cálculos financeiros)
+        |-- movimentacoes.js (gerenciamento de registros)
+        |-- storage.js (armazenamento dos dados)
 ```
 
-## Testes automatizados e CI/CD
+## Testes automatizados
 
-A equipe está preparando testes dos cálculos financeiros com Node.js. Após a inclusão dos testes, eles poderão ser executados pelo terminal com `node --test`.
+Foram desenvolvidos três testes utilizando os recursos nativos do Node.js:
 
-A automação das verificações com GitHub Actions está prevista para a versão final.
+- Saldo de uma lista vazia igual a zero.
+- Cálculo correto de receitas, despesas e saldo.
+- Validação de saldo negativo.
+
+Resultado: 3 testes aprovados e 0 falhas.
+
+Para executar localmente, com o Node.js instalado, utilize:
+
+```bash
+node --test
+```
+
+## CI/CD
+
+O GitHub Actions realiza verificações automáticas do código com ESLint e executa os testes automatizados.
+
+O GitHub Pages realiza a publicação automática da aplicação a partir da branch main.
 
 ## Uso de inteligência artificial
 
-O ChatGPT foi utilizado como apoio à refatoração, à preparação de melhorias e à documentação. Os integrantes devem revisar, compreender e testar as sugestões antes de incorporá-las ao projeto.
+O ChatGPT foi utilizado como apoio à refatoração, preparação de testes, configuração do CI/CD e documentação do projeto.
 
 Veja o [registro de uso de IA](docs/prompts/registro.md).
 
-## Demonstração
-
-Imagem da aplicação e link da versão publicada: pendentes de inclusão na entrega final.
-
 ## Integrantes
 
-- Daniel Ramalho — Refatoração do código.
-- [Nome do integrante 2] — Clean Code.
-- [Nome do integrante 3] — Tratamento de erros e validações.
-- [Nome do integrante 4] — Testes automatizados.
+- Daniel Ramalho
+- Rayan Cavalcante
+- Allan de Lima
+- Tiago Domingos
+- Ilairy Armando
+
+## Contribuições realizadas
+
+- Allan de Lima — Desenvolvimento do protótipo da aplicação.
+- Daniel Ramalho — Refatoração do código, documentação e configuração do CI/CD.
+- Rayan Cavalcante — Testes automatizados.
+
+As melhorias adicionais de Clean Code e tratamento de erros ficaram pendentes nesta versão.
